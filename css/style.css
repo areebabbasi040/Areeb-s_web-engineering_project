@@ -1,0 +1,633 @@
+/* ==========================================================================
+   SMIU Events Portal - Shared Custom Stylesheet
+   Author: SMIU Front-End Team (4 Members)
+   ========================================================================== */
+
+:root {
+  --smiu-primary: #8b1e2b;
+  --smiu-primary-dark: #63121c;
+  --smiu-primary-light: #f9ecee;
+  --smiu-accent: #c9972c;
+  --smiu-accent-dark: #a67a1c;
+  --smiu-accent-light: #fdf6e7;
+  --smiu-navy: #14213d;
+  --smiu-navy-light: #1e325c;
+  --smiu-bg: #f8f9fb;
+  --smiu-surface: #ffffff;
+  --smiu-text: #1f2937;
+  --smiu-muted: #5b6472;
+  --smiu-border: #e5e7eb;
+  --smiu-shadow-sm: 0 4px 12px rgba(20, 33, 61, 0.06);
+  --smiu-shadow-md: 0 10px 28px rgba(20, 33, 61, 0.1);
+  --smiu-shadow-lg: 0 18px 40px rgba(20, 33, 61, 0.14);
+  --smiu-radius-sm: 0.5rem;
+  --smiu-radius-md: 0.875rem;
+  --smiu-radius-lg: 1.25rem;
+  --smiu-transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 1. Base Typography & Document Rules */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--smiu-text);
+  background-color: var(--smiu-bg);
+  line-height: 1.65;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* 2. Custom Navbar Styling */
+.smiu-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--smiu-border);
+  box-shadow: 0 2px 14px rgba(20, 33, 61, 0.05);
+  transition: var(--smiu-transition);
+}
+
+.smiu-navbar .navbar-brand {
+  color: var(--smiu-primary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--smiu-primary), var(--smiu-primary-dark));
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px rgba(139, 30, 43, 0.25);
+}
+
+.smiu-navbar .nav-link {
+  color: var(--smiu-text);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--smiu-radius-sm);
+  transition: var(--smiu-transition);
+  position: relative;
+}
+
+.smiu-navbar .nav-link:hover {
+  color: var(--smiu-primary);
+  background-color: var(--smiu-primary-light);
+}
+
+.smiu-navbar .nav-link.active {
+  color: var(--smiu-primary);
+  font-weight: 700;
+  background-color: var(--smiu-primary-light);
+}
+
+.smiu-navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background-color: var(--smiu-primary);
+  border-radius: 2px;
+}
+
+/* 3. Custom Buttons */
+.btn-smiu {
+  background-color: var(--smiu-primary);
+  border-color: var(--smiu-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--smiu-radius-sm);
+  padding: 0.6rem 1.35rem;
+  transition: var(--smiu-transition);
+}
+
+.btn-smiu:hover,
+.btn-smiu:focus {
+  background-color: var(--smiu-primary-dark);
+  border-color: var(--smiu-primary-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(139, 30, 43, 0.28);
+}
+
+.btn-smiu-outline {
+  border: 2px solid var(--smiu-primary);
+  color: var(--smiu-primary);
+  background-color: transparent;
+  font-weight: 600;
+  border-radius: var(--smiu-radius-sm);
+  padding: 0.55rem 1.3rem;
+  transition: var(--smiu-transition);
+}
+
+.btn-smiu-outline:hover,
+.btn-smiu-outline:focus {
+  background-color: var(--smiu-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(139, 30, 43, 0.2);
+}
+
+.btn-gold {
+  background-color: var(--smiu-accent);
+  border-color: var(--smiu-accent);
+  color: #14213d;
+  font-weight: 700;
+  border-radius: var(--smiu-radius-sm);
+  padding: 0.65rem 1.5rem;
+  transition: var(--smiu-transition);
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: #d9a73b;
+  border-color: #d9a73b;
+  color: #14213d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 151, 44, 0.35);
+}
+
+/* 4. Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  background-image:
+    linear-gradient(120deg, rgba(20, 33, 61, 0.88) 0%, rgba(139, 30, 43, 0.78) 65%, rgba(20, 33, 61, 0.65) 100%),
+    url('../images/hero-campus.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 4.5rem 0;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(201, 151, 44, 0.22);
+  border: 1px solid rgba(201, 151, 44, 0.55);
+  color: #fce8b2;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1.1rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-lead {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 620px;
+  margin-bottom: 1.75rem;
+}
+
+.hero-highlight-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--smiu-radius-lg);
+  padding: 1.75rem;
+  color: #ffffff;
+  box-shadow: var(--smiu-shadow-lg);
+}
+
+/* 5. Sub-Page Header Banner */
+.page-header {
+  background: linear-gradient(135deg, var(--smiu-navy) 0%, var(--smiu-primary-dark) 100%);
+  color: #ffffff;
+  padding: 3.5rem 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 151, 44, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.page-header .breadcrumb-item.active {
+  color: var(--smiu-accent);
+  font-weight: 600;
+}
+
+.page-header .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 6. Section Headings & Spacing */
+.section-padding {
+  padding: 4.5rem 0;
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--smiu-primary);
+  background-color: var(--smiu-primary-light);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.section-heading {
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  color: var(--smiu-navy);
+  margin-bottom: 0.65rem;
+}
+
+.section-subtitle {
+  color: var(--smiu-muted);
+  max-width: 640px;
+}
+
+/* 7. Interactive Cards (Events, Societies, Team, Features) */
+.portal-card {
+  background-color: var(--smiu-surface);
+  border: 1px solid var(--smiu-border);
+  border-radius: var(--smiu-radius-md);
+  box-shadow: var(--smiu-shadow-sm);
+  overflow: hidden;
+  transition: var(--smiu-transition);
+  height: 100%;
+}
+
+.portal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--smiu-shadow-lg);
+  border-color: rgba(139, 30, 43, 0.28);
+}
+
+.portal-card .card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: #e9ecef;
+}
+
+.portal-card .card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.portal-card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+.card-category-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.event-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--smiu-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* 8. Featured Carousel */
+.featured-carousel {
+  border-radius: var(--smiu-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--smiu-shadow-lg);
+}
+
+.featured-carousel .carousel-item {
+  height: 440px;
+}
+
+.featured-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-carousel .carousel-caption {
+  background: linear-gradient(180deg, rgba(20, 33, 61, 0) 0%, rgba(20, 33, 61, 0.92) 75%);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem 2.25rem 2rem;
+  text-align: left;
+}
+
+/* 9. Why Join Feature Boxes */
+.feature-box {
+  background-color: var(--smiu-surface);
+  border: 1px solid var(--smiu-border);
+  border-radius: var(--smiu-radius-md);
+  padding: 1.85rem;
+  height: 100%;
+  box-shadow: var(--smiu-shadow-sm);
+  transition: var(--smiu-transition);
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--smiu-shadow-md);
+  border-color: var(--smiu-accent);
+}
+
+.feature-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background-color: var(--smiu-primary-light);
+  color: var(--smiu-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.15rem;
+  transition: var(--smiu-transition);
+}
+
+.feature-box:hover .feature-icon-circle {
+  background-color: var(--smiu-primary);
+  color: #ffffff;
+}
+
+/* 10. Statistics Section */
+.stats-section {
+  background: linear-gradient(135deg, var(--smiu-navy) 0%, var(--smiu-navy-light) 100%);
+  color: #ffffff;
+  position: relative;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--smiu-radius-md);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: var(--smiu-transition);
+}
+
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 800;
+  color: var(--smiu-accent);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+/* 11. Event Details Banner & Meta Box */
+.event-banner-box {
+  position: relative;
+  border-radius: var(--smiu-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--smiu-shadow-lg);
+  max-height: 430px;
+}
+
+.event-banner-box img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+
+.event-meta-card {
+  background-color: var(--smiu-surface);
+  border: 1px solid var(--smiu-border);
+  border-top: 4px solid var(--smiu-primary);
+  border-radius: var(--smiu-radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--smiu-shadow-md);
+}
+
+.meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--smiu-border);
+}
+
+.meta-item:last-of-type {
+  border-bottom: none;
+}
+
+.meta-item i {
+  color: var(--smiu-primary);
+  font-size: 1.2rem;
+  margin-top: 0.15rem;
+}
+
+/* 12. Accordion & Table Customizations */
+.smiu-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--smiu-primary-light);
+  color: var(--smiu-primary-dark);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.smiu-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(139, 30, 43, 0.2);
+}
+
+.smiu-table thead th {
+  background-color: var(--smiu-navy);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-bottom: none;
+  padding: 0.95rem 1rem;
+}
+
+.smiu-table tbody td {
+  vertical-align: middle;
+  padding: 0.9rem 1rem;
+}
+
+/* 13. Forms & Filter Toolbar */
+.filter-toolbar {
+  background-color: var(--smiu-surface);
+  border: 1px solid var(--smiu-border);
+  border-radius: var(--smiu-radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--smiu-shadow-sm);
+}
+
+.form-wrapper-card {
+  background-color: var(--smiu-surface);
+  border: 1px solid var(--smiu-border);
+  border-radius: var(--smiu-radius-lg);
+  padding: 2.25rem;
+  box-shadow: var(--smiu-shadow-md);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--smiu-primary);
+  box-shadow: 0 0 0 0.2rem rgba(139, 30, 43, 0.18);
+}
+
+/* 14. Team Member Cards & Contact Info */
+.team-card-img-wrap {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #eef1f5;
+}
+
+.team-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s ease;
+}
+
+.portal-card:hover .team-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.contact-info-box {
+  background: linear-gradient(155deg, var(--smiu-navy) 0%, var(--smiu-primary-dark) 100%);
+  color: #ffffff;
+  border-radius: var(--smiu-radius-lg);
+  padding: 2.25rem;
+  height: 100%;
+  box-shadow: var(--smiu-shadow-md);
+}
+
+.map-embed-frame {
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: var(--smiu-radius-md);
+}
+
+/* 15. Footer */
+.smiu-footer {
+  background-color: var(--smiu-navy);
+  color: rgba(255, 255, 255, 0.82);
+  padding-top: 3.5rem;
+  border-top: 4px solid var(--smiu-accent);
+}
+
+.smiu-footer h5,
+.smiu-footer h6 {
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.smiu-footer a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: var(--smiu-transition);
+}
+
+.smiu-footer a:hover {
+  color: var(--smiu-accent);
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 2.5rem;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+/* 16. Responsive Adjustments (360px, 768px, 1200px+) */
+@media (max-width: 767.98px) {
+  .hero-section {
+    min-height: auto;
+    padding: 3rem 0;
+  }
+
+  .featured-carousel .carousel-item {
+    height: 320px;
+  }
+
+  .featured-carousel .carousel-caption {
+    padding: 1.5rem 1rem 1.25rem;
+  }
+
+  .event-banner-box img {
+    height: 250px;
+  }
+
+  .form-wrapper-card {
+    padding: 1.4rem;
+  }
+
+  .section-padding {
+    padding: 3rem 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .featured-carousel .carousel-item {
+    height: 380px;
+  }
+}
