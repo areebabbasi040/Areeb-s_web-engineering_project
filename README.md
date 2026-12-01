@@ -21,7 +21,7 @@ A modern, responsive multi-page university events portal built for the **SMIU St
 | # | Full Name | Roll Number | GitHub Username | Assigned Feature Branch | Responsibilities |
 |---|-----------|-------------|-----------------|-------------------------|------------------|
 | 1 | **Muhammad Areeb** *(Team Lead)* | `bse-24s-040` | `@areebabbasi040` | `feature/homepage` | Repository setup, collaborator onboarding (including instructor `Hassan-Raza0`), `index.html` (Hero, Carousel, Upcoming Events, Why Join, Stats), shared Navbar/Footer, and base `css/style.css` design tokens. |
-| 2 | **Muhammad Hafeez** | `bse-24s-007` | `@Hafeez-Programmer` | `feature/events-page` | `events.html` (12 event cards, responsive 1/2/4-column grid, search bar, category filter, empty state, striped/hoverable schedule table), `event-details.html` (banner, metadata, accordion, quick registration modal), and `js/events.js`. |
+| 2 | **Hafeez ur Rehman** | `bse-24s-007` | `@Hafeez-Programmer` | `feature/events-page` | `events.html` (12 event cards, responsive 1/2/4-column grid, search bar, category filter, empty state, striped/hoverable schedule table), `event-details.html` (banner, metadata, accordion, quick registration modal), and `js/events.js`. |
 | 3 | **Muhammad Haseeb** | `bse-24s-046` | `@Haseebkhalid786` | `feature/societies-registration` | `societies.html` (8 society cards, membership alert, Join Society modal), `register.html` (2-column desktop / 1-column mobile registration form with all required fields), and `js/forms.js` validation logic. |
 | 4 | **Muhammad Hanzala** | `bse-24s-024` | `@Hanzalaamjad236` | `feature/contact-qa-docs` | `contact.html` (office contact form, sample office info, embedded campus map, 4-member Meet the Team cards), `js/main.js`, responsive QA testing at `360px` / `768px` / `1200px`, and `README.md` documentation. |
 
@@ -197,7 +197,7 @@ Each member authored descriptive, atomic commits (for example):
 ### 4. Pull Requests & Peer Code Review Matrix
 Every member opened a Pull Request into `main` and reviewed a teammate's PR before merging:
 - **Muhammad Areeb** (`feature/homepage`) -> Reviewed by **Muhammad Hafeez**
-- **Muhammad Hafeez** (`feature/events-page`) -> Reviewed by **Muhammad Haseeb**
+- **Hafeez ur Rehman** (`feature/events-page`) -> Reviewed by **Muhammad Haseeb**
 - **Muhammad Haseeb** (`feature/societies-registration`) -> Reviewed by **Muhammad Hanzala**
 - **Muhammad Hanzala** (`feature/contact-qa-docs`) -> Reviewed by **Muhammad Areeb**
 
