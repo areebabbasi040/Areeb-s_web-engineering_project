@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed event schedule, speakers, participation rules, and quick registration modal for SMIU campus events.">
+  <title>SMIU AI &amp; Web Hackathon 2026 | SMIU Events Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg smiu-navbar" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge" aria-hidden="true"><i class="bi bi-calendar2-event-fill"></i></span>
+          <span>SMIU Events Portal</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="event-details.html">Event Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="societies.html">Societies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Register</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <a href="register.html" class="btn btn-smiu btn-sm ms-lg-3 mt-2 mt-lg-0">
+            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Register Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="events.html">Events</a></li>
+            <li id="detailBreadcrumbTitle" class="breadcrumb-item active" aria-current="page">SMIU AI &amp; Web Hackathon 2026</li>
+          </ol>
+        </nav>
+        <span id="detailCategoryBadge" class="badge bg-primary mb-2">Technology</span>
+        <h1 id="detailTitle" class="display-6 fw-bold mb-0">SMIU AI &amp; Web Hackathon 2026</h1>
+      </div>
+    </section>
+
+    <!-- Event Details Content -->
+    <section id="eventDetailsSection" class="section-padding">
+      <div class="container">
+        <!-- Large Event Banner -->
+        <div class="event-banner-box mb-5">
+          <img
+            id="detailBannerImg"
+            src="images/events/ai-hackathon.jpg"
+            alt="SMIU AI & Web Hackathon 2026 banner"
+          >
+        </div>
+
+        <div class="row g-4">
+          <!-- Main Description & Bootstrap Accordion -->
+          <div class="col-lg-8">
+            <article class="bg-white p-4 rounded-4 border shadow-sm mb-4">
+              <h2 class="h4 text-dark mb-3">About This Event</h2>
+              <p id="detailDescription" class="text-muted mb-0">
+                Join SMIU's flagship annual technology sprint! Teams of 2 to 4 students will collaborate across ideation, UI prototyping, and live deployment to tackle real-world campus and urban sustainability challenges under the mentorship of industry engineers and CS faculty.
+              </p>
+            </article>
+
+            <!-- Bootstrap Accordion: Schedule, Speakers, Rules -->
+            <div class="accordion smiu-accordion shadow-sm rounded-4 overflow-hidden" id="eventInfoAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSchedule" aria-expanded="true" aria-controls="collapseSchedule">
+                    <i class="bi bi-clock-history me-2" aria-hidden="true"></i>Event Schedule
+                  </button>
+                </h2>
+                <div id="collapseSchedule" class="accordion-collapse collapse show" data-bs-parent="#eventInfoAccordion">
+                  <div class="accordion-body">
+                    <ul id="detailScheduleList" class="list-group list-group-flush">
+                      <li class="list-group-item px-0 bg-transparent">09:00 AM - 09:45 AM: Check-in, Team Verification &amp; Problem Track Briefing</li>
+                      <li class="list-group-item px-0 bg-transparent">10:00 AM - 01:00 PM: Architecture Design &amp; Core Sprint Session I</li>
+                      <li class="list-group-item px-0 bg-transparent">01:00 PM - 02:00 PM: Networking Lunch &amp; Mentor Clinic</li>
+                      <li class="list-group-item px-0 bg-transparent">02:00 PM - 04:30 PM: Sprint Session II &amp; Live Prototype Integration</li>
+                      <li class="list-group-item px-0 bg-transparent">04:45 PM - 06:00 PM: Pitch Demos, Jury Evaluation &amp; Award Ceremony</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSpeakers" aria-expanded="false" aria-controls="collapseSpeakers">
+                    <i class="bi bi-mic-fill me-2" aria-hidden="true"></i>Speakers &amp; Mentors
+                  </button>
+                </h2>
+                <div id="collapseSpeakers" class="accordion-collapse collapse" data-bs-parent="#eventInfoAccordion">
+                  <div class="accordion-body">
+                    <ul id="detailSpeakersList" class="list-group list-group-flush">
+                      <li class="list-group-item px-0 bg-transparent">Dr. Kamran Siddiqui - Chairperson, Department of Computer Science</li>
+                      <li class="list-group-item px-0 bg-transparent">Engr. Sana Tariq - Senior Full-Stack Architect, TechHub Karachi</li>
+                      <li class="list-group-item px-0 bg-transparent">Bilal Mehmood - AI Lead &amp; SMIU Alumnus (Class of 2022)</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRules" aria-expanded="false" aria-controls="collapseRules">
+                    <i class="bi bi-shield-check me-2" aria-hidden="true"></i>Participation Rules
+                  </button>
+                </h2>
+                <div id="collapseRules" class="accordion-collapse collapse" data-bs-parent="#eventInfoAccordion">
+                  <div class="accordion-body">
+                    <ul id="detailRulesList" class="list-group list-group-flush">
+                      <li class="list-group-item px-0 bg-transparent">Each team must consist of 2 to 4 currently enrolled SMIU students with valid university ID cards.</li>
+                      <li class="list-group-item px-0 bg-transparent">All source code must be written during the event window; open-source libraries and Bootstrap are permitted.</li>
+                      <li class="list-group-item px-0 bg-transparent">Teams must push their final project to a public GitHub repository before 04:30 PM.</li>
+                      <li class="list-group-item px-0 bg-transparent">Plagiarism or pre-built commercial projects will result in immediate disqualification.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event Metadata Sidebar & Register Modal Trigger -->
+          <div class="col-lg-4">
+            <aside class="event-meta-card" aria-label="Event Key Information">
+              <h2 class="h5 mb-3">Event Information</h2>
+              <div class="meta-item">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <div>
+                  <div class="small text-muted">Date</div>
+                  <div id="detailDate" class="fw-semibold">April 18, 2026</div>
+                </div>
+              </div>
+              <div class="meta-item">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <div>
+                  <div class="small text-muted">Time</div>
+                  <div id="detailTime" class="fw-semibold">09:00 AM - 06:00 PM</div>
+                </div>
+              </div>
+              <div class="meta-item">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <div>
+                  <div class="small text-muted">Venue</div>
+                  <div id="detailVenue" class="fw-semibold">Sir Shahnawaz Bhutto Auditorium &amp; CS Lab 2</div>
+                </div>
+              </div>
+              <div class="meta-item">
+                <i class="bi bi-building" aria-hidden="true"></i>
+                <div>
+                  <div class="small text-muted">Organizer</div>
+                  <div id="detailOrganizer" class="fw-semibold">SMIU Computing &amp; Tech Society</div>
+                </div>
+              </div>
+              <div class="meta-item">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
+                <div>
+                  <div class="small text-muted">Registration Fee</div>
+                  <div id="detailFee" class="fw-semibold">PKR 500 per team (Free for SMIU IEEE Members)</div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2 mt-4">
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-lg"
+                  data-bs-toggle="modal"
+                  data-bs-target="#eventRegistrationModal"
+                >
+                  <i class="bi bi-check2-circle me-2" aria-hidden="true"></i>Register Now
+                </button>
+                <a href="events.html" class="btn btn-smiu-outline btn-sm">
+                  <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to All Events
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bootstrap Modal containing Quick Registration Form -->
+  <div class="modal fade" id="eventRegistrationModal" tabindex="-1" aria-labelledby="eventRegistrationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h2 class="modal-title h5 fw-bold" id="eventRegistrationModalLabel">
+            <i class="bi bi-pencil-square text-danger me-2" aria-hidden="true"></i>Quick Event Registration
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalEventFeedback" aria-live="polite"></div>
+          <form id="modalEventRegForm" novalidate>
+            <div class="mb-3">
+              <label for="modalEventName" class="form-label fw-semibold">Selected Event</label>
+              <input type="text" id="modalEventName" class="form-control bg-light" value="SMIU AI & Web Hackathon 2026" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="modalStudentName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" id="modalStudentName" class="form-control" placeholder="Enter your full name" required>
+              <div class="invalid-feedback">Please enter your full name (at least 3 characters).</div>
+            </div>
+            <div class="mb-3">
+              <label for="modalStudentRoll" class="form-label fw-semibold">University Roll Number <span class="text-danger">*</span></label>
+              <input type="text" id="modalStudentRoll" class="form-control" placeholder="e.g., CSC-23S-042" required>
+              <div class="invalid-feedback">Please enter your valid SMIU roll number.</div>
+            </div>
+            <div class="mb-3">
+              <label for="modalStudentEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+              <input type="email" id="modalStudentEmail" class="form-control" placeholder="student@smiu-portal.example.edu.pk" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="modalStudentDept" class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+              <select id="modalStudentDept" class="form-select" required>
+                <option value="">Choose department...</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Media & Communication">Media &amp; Communication Studies</option>
+                <option value="Environmental Sciences">Environmental Sciences</option>
+              </select>
+              <div class="invalid-feedback">Please select your department.</div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-smiu">Confirm Registration</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consistent Footer -->
+  <footer class="smiu-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="d-flex align-items-center gap-2">
+            <i class="bi bi-calendar2-event-fill text-warning" aria-hidden="true"></i>
+            SMIU Events Portal
+          </h5>
+          <p class="small">
+            Managed in collaboration with the SMIU Student Affairs Office to connect students with university events, societies, and campus leadership opportunities.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="societies.html">Societies</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Student Portal</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="register.html">Event Registration</a></li>
+            <li><a href="contact.html">Contact Office</a></li>
+            <li><a href="contact.html#meet-the-team">Meet the Team</a></li>
+            <li><a href="events.html#schedule-table">Event Schedule</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Student Affairs Office (Sample Info)</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><i class="bi bi-geo-alt-fill text-warning me-2" aria-hidden="true"></i>Main Campus, Aiwan-e-Tijarat Road, Karachi</li>
+            <li><i class="bi bi-envelope-fill text-warning me-2" aria-hidden="true"></i>student.affairs@smiu-portal.example.edu.pk</li>
+            <li><i class="bi bi-telephone-fill text-warning me-2" aria-hidden="true"></i>+92 21 9921-7500 (Ext. 114)</li>
+            <li><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>Mon - Fri: 09:00 AM - 04:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; <span data-current-year>2026</span> SMIU Events Portal — Student Affairs Office. All rights reserved.</span>
+        <span>Built with HTML5, CSS3, Bootstrap 5.3.3 &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
