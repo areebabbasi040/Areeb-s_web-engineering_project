@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact the SMIU Student Affairs Office, view campus location map, and meet the 4-member front-end development team.">
+  <title>Contact | SMIU Events Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg smiu-navbar" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge" aria-hidden="true"><i class="bi bi-calendar2-event-fill"></i></span>
+          <span>SMIU Events Portal</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="event-details.html">Event Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="societies.html">Societies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Register</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <a href="register.html" class="btn btn-smiu btn-sm ms-lg-3 mt-2 mt-lg-0">
+            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Register Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Contact</li>
+          </ol>
+        </nav>
+        <h1 class="display-6 fw-bold mb-2">Contact Student Affairs Office</h1>
+        <p class="lead text-white-50 mb-0">
+          Have questions about event approvals, society registrations, or campus venues? Reach out to us directly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Office Details -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Contact Form -->
+          <div class="col-lg-7">
+            <div class="form-wrapper-card h-100">
+              <h2 class="h4 mb-1">Send Us a Message</h2>
+              <p class="text-muted small mb-4">Fill out the inquiry form below and a Student Affairs coordinator will reply shortly.</p>
+
+              <div id="contactFormFeedback" aria-live="polite"></div>
+
+              <form id="contactOfficeForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="contactName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Your full name" required>
+                    <div class="invalid-feedback">Please enter your full name (at least 3 characters).</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="contactEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" id="contactEmail" class="form-control" placeholder="you@smiu-portal.example.edu.pk" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label fw-semibold">Subject <span class="text-danger">*</span></label>
+                    <input type="text" id="contactSubject" class="form-control" placeholder="e.g., Society Event Approval / Registration Inquiry" required>
+                    <div class="invalid-feedback">Please enter a subject for your message.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label fw-semibold">Message <span class="text-danger">*</span></label>
+                    <textarea id="contactMessage" class="form-control" rows="5" placeholder="Write your message here (minimum 10 characters)..." required></textarea>
+                    <div class="invalid-feedback">Please enter a message with at least 10 characters.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-smiu px-4">
+                      <i class="bi bi-send-fill me-2" aria-hidden="true"></i>Send Message
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Office Information & Embedded Map -->
+          <div class="col-lg-5">
+            <aside class="contact-info-box d-flex flex-column justify-content-between" aria-label="Student Affairs Office Contact Details">
+              <div>
+                <span class="badge text-bg-warning text-dark mb-2">Sample Contact Information</span>
+                <h2 class="h4 text-white mb-3">Student Affairs Office</h2>
+                <ul class="list-unstyled d-grid gap-3 mb-4">
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-geo-alt-fill text-warning fs-5" aria-hidden="true"></i>
+                    <div>
+                      <div class="fw-semibold">Office Address</div>
+                      <small class="text-white-50">Student Affairs Wing, Main Campus, Aiwan-e-Tijarat Road, Karachi, Pakistan</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-envelope-fill text-warning fs-5" aria-hidden="true"></i>
+                    <div>
+                      <div class="fw-semibold">Official Email (Sample)</div>
+                      <small class="text-white-50">student.affairs@smiu-portal.example.edu.pk</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-telephone-fill text-warning fs-5" aria-hidden="true"></i>
+                    <div>
+                      <div class="fw-semibold">Official Phone (Sample)</div>
+                      <small class="text-white-50">+92 21 9921-7500 (Ext. 114)</small>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-3">
+                    <i class="bi bi-clock-fill text-warning fs-5" aria-hidden="true"></i>
+                    <div>
+                      <div class="fw-semibold">Visiting Hours</div>
+                      <small class="text-white-50">Monday - Friday, 09:00 AM - 04:30 PM</small>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Embedded Campus Map -->
+              <div>
+                <div class="small fw-semibold mb-2 text-warning">
+                  <i class="bi bi-map me-1" aria-hidden="true"></i>SMIU Main Campus Location
+                </div>
+                <div class="bg-dark rounded-3 overflow-hidden border border-secondary">
+                  <iframe
+                    class="map-embed-frame"
+                    title="Map showing Sindh Madressatul Islam University Main Campus, Karachi"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=67.0010%2C24.8480%2C67.0090%2C24.8535&amp;layer=mapnik&amp;marker=24.8505%2C67.0044"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team Section (4 Group Members) -->
+    <section id="meet-the-team" class="section-padding bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">4-Member Development Team</span>
+          <h2 class="section-heading">Meet the Team</h2>
+          <p class="section-subtitle mx-auto">
+            Built collaboratively using feature branches, pull requests, peer code reviews, and shared CSS governance on GitHub.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Group Leader -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="team-card-img-wrap">
+                <img src="images/team/member-1.jpg" alt="Portrait of Muhammad Areeb, Team Lead">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-danger align-self-start mb-2">Team Lead</span>
+                <h3 class="h5 card-title mb-1">Muhammad Areeb</h3>
+                <p class="small text-muted mb-2">Roll No: <strong>bse-24s-040</strong></p>
+                <p class="small mb-2">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i>
+                  <a href="https://github.com/areebabbasi040" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">@areebabbasi040</a>
+                </p>
+                <p class="card-text small text-muted flex-grow-1 mb-0">
+                  <strong>Responsibility:</strong> Repository setup, <code>index.html</code> (Home), shared navbar/footer, base <code>css/style.css</code> theme, and PR integration.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Group Member 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="team-card-img-wrap">
+                <img src="images/team/member-2.jpg" alt="Portrait of Muhammad Hafeez, Events Module Developer">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Events Module</span>
+                <h3 class="h5 card-title mb-1">Muhammad Hafeez</h3>
+                <p class="small text-muted mb-2">Roll No: <strong>bse-24s-007</strong></p>
+                <p class="small mb-2">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i>
+                  <a href="https://github.com/Hafeez-Programmer" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">@Hafeez-Programmer</a>
+                </p>
+                <p class="card-text small text-muted flex-grow-1 mb-0">
+                  <strong>Responsibility:</strong> <code>events.html</code> grid &amp; schedule table, <code>event-details.html</code> accordion/modal, and <code>js/events.js</code> search &amp; filtering.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Group Member 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="team-card-img-wrap">
+                <img src="images/team/member-3.jpg" alt="Portrait of Muhammad Haseeb, Forms and Societies Developer">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-success align-self-start mb-2">Forms &amp; Societies</span>
+                <h3 class="h5 card-title mb-1">Muhammad Haseeb</h3>
+                <p class="small text-muted mb-2">Roll No: <strong>bse-24s-046</strong></p>
+                <p class="small mb-2">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i>
+                  <a href="https://github.com/Haseebkhalid786" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">@Haseebkhalid786</a>
+                </p>
+                <p class="card-text small text-muted flex-grow-1 mb-0">
+                  <strong>Responsibility:</strong> <code>societies.html</code> cards &amp; Join modal, <code>register.html</code> responsive form, and <code>js/forms.js</code> client-side validation.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Group Member 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="team-card-img-wrap">
+                <img src="images/team/member-4.jpg" alt="Portrait of Muhammad Hanzala, Contact and QA Lead">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-warning text-dark align-self-start mb-2">Contact &amp; QA</span>
+                <h3 class="h5 card-title mb-1">Muhammad Hanzala</h3>
+                <p class="small text-muted mb-2">Roll No: <strong>bse-24s-024</strong></p>
+                <p class="small mb-2">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i>
+                  <a href="https://github.com/Hanzalaamjad236" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold">@Hanzalaamjad236</a>
+                </p>
+                <p class="card-text small text-muted flex-grow-1 mb-0">
+                  <strong>Responsibility:</strong> <code>contact.html</code> office &amp; team showcase, cross-viewport testing (360/768/1200px), accessibility checks, and <code>README.md</code>.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="smiu-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="d-flex align-items-center gap-2">
+            <i class="bi bi-calendar2-event-fill text-warning" aria-hidden="true"></i>
+            SMIU Events Portal
+          </h5>
+          <p class="small">
+            Managed in collaboration with the SMIU Student Affairs Office to connect students with university events, societies, and campus leadership opportunities.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="societies.html">Societies</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Student Portal</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="register.html">Event Registration</a></li>
+            <li><a href="contact.html">Contact Office</a></li>
+            <li><a href="contact.html#meet-the-team">Meet the Team</a></li>
+            <li><a href="events.html#schedule-table">Event Schedule</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Student Affairs Office (Sample Info)</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><i class="bi bi-geo-alt-fill text-warning me-2" aria-hidden="true"></i>Main Campus, Aiwan-e-Tijarat Road, Karachi</li>
+            <li><i class="bi bi-envelope-fill text-warning me-2" aria-hidden="true"></i>student.affairs@smiu-portal.example.edu.pk</li>
+            <li><i class="bi bi-telephone-fill text-warning me-2" aria-hidden="true"></i>+92 21 9921-7500 (Ext. 114)</li>
+            <li><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>Mon - Fri: 09:00 AM - 04:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; <span data-current-year>2026</span> SMIU Events Portal — Student Affairs Office. All rights reserved.</span>
+        <span>Built with HTML5, CSS3, Bootstrap 5.3.3 &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
