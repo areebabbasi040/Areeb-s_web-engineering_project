@@ -232,3 +232,5 @@ During parallel development, both **Member 1 (`feature/homepage`)** and **Member
 - Communicate before editing shared files like `css/style.css`.
 - Organize shared stylesheets into clearly numbered, modular sections per component so concurrent edits rarely collide.
 - Always pull `main` frequently and test all pages visually after resolving a conflict instead of blindly clicking "Accept Current" or "Accept Incoming".
+live link:
+https://areebsweb-engineeringproject.vercel.app/
