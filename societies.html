@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore active student societies at SMIU, view member counts, and apply for society membership online.">
+  <title>Societies | SMIU Events Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Consistent Header & Navigation -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg smiu-navbar" aria-label="Main Navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge" aria-hidden="true"><i class="bi bi-calendar2-event-fill"></i></span>
+          <span>SMIU Events Portal</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="events.html">Events</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="event-details.html">Event Details</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="societies.html">Societies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Register</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <a href="register.html" class="btn btn-smiu btn-sm ms-lg-3 mt-2 mt-lg-0">
+            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Register Now
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Societies</li>
+          </ol>
+        </nav>
+        <h1 class="display-6 fw-bold mb-2">SMIU Student Societies &amp; Clubs</h1>
+        <p class="lead text-white-50 mb-0">
+          Join student-led communities in technology, arts, debate, athletics, entrepreneurship, and community welfare.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <!-- Bootstrap Alert announcing society membership registration -->
+        <div class="alert alert-info alert-dismissible fade show shadow-sm mb-4" role="alert">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-megaphone-fill fs-5 mt-1" aria-hidden="true"></i>
+            <div>
+              <strong>Spring 2026 Society Membership Registration is Now Open!</strong>
+              <div>SMIU students from all departments may apply to join up to two societies this semester. Click <strong>Join Society</strong> on any card below to submit your membership request.</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <!-- Dynamic Confirmation Alert Placeholder -->
+        <div id="societyJoinSuccessAlert" aria-live="polite"></div>
+
+        <!-- Responsive Grid of 8 Society Cards -->
+        <div class="row g-4">
+          <!-- Society 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/tech-society.jpg" class="card-img-top" alt="SMIU Computing and Tech Society workshop">
+                <span class="badge bg-primary card-category-badge">Technology</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-primary me-1" aria-hidden="true"></i>240 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">SMIU Computing &amp; Tech Society</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Organizes hackathons, open-source bootcamps, UI/UX jams, and cybersecurity CTF workshops throughout the year.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="SMIU Computing & Tech Society"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/debate-society.jpg" class="card-img-top" alt="Literary and Debating Society podium session">
+                <span class="badge bg-warning text-dark card-category-badge">Literary</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-warning me-1" aria-hidden="true"></i>165 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Literary &amp; Debating Society</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Cultivates critical thinking, bilingual parliamentary debating, Model UN diplomacy, and creative campus writing.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Literary & Debating Society"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/cultural-society.jpg" class="card-img-top" alt="Cultural and Performing Arts Society stage">
+                <span class="badge bg-danger card-category-badge">Culture &amp; Arts</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-danger me-1" aria-hidden="true"></i>210 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Cultural &amp; Performing Arts Society</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Celebrates heritage days, music ensembles, student theatre productions, and annual cultural nights at SMIU.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Cultural & Performing Arts Society"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/sports-club.jpg" class="card-img-top" alt="SMIU Sports and Athletics Club team">
+                <span class="badge bg-success card-category-badge">Sports</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-success me-1" aria-hidden="true"></i>295 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">SMIU Sports &amp; Athletics Club</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Coordinates inter-departmental cricket, futsal, badminton, table tennis, and varsity E-Sports tournaments.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="SMIU Sports & Athletics Club"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 5 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/robotics-guild.jpg" class="card-img-top" alt="Robotics and Innovation Guild hardware lab">
+                <span class="badge bg-primary card-category-badge">Engineering</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-primary me-1" aria-hidden="true"></i>130 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Robotics &amp; Innovation Guild</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Designs autonomous rovers, IoT smart-campus sensors, and embedded hardware projects for national competitions.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Robotics & Innovation Guild"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 6 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/media-club.jpg" class="card-img-top" alt="Photography and Media Club students">
+                <span class="badge bg-secondary card-category-badge">Media</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-secondary me-1" aria-hidden="true"></i>145 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Photography &amp; Media Club</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Covers university events through photography, short documentaries, podcasts, and visual storytelling workshops.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Photography & Media Club"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 7 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/welfare-society.jpg" class="card-img-top" alt="Community Service and Welfare Society drive">
+                <span class="badge bg-info text-dark card-category-badge">Community</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-info me-1" aria-hidden="true"></i>190 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Community Service &amp; Welfare Society</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Leads blood donation camps, green campus plantation drives, literacy outreach, and disaster relief initiatives.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Community Service & Welfare Society"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Society 8 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="card portal-card">
+              <div class="card-img-wrapper">
+                <img src="images/societies/business-society.jpg" class="card-img-top" alt="Entrepreneurship and Business Society seminar">
+                <span class="badge bg-dark card-category-badge">Career</span>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-light border text-dark">
+                    <i class="bi bi-people-fill text-dark me-1" aria-hidden="true"></i>175 Members
+                  </span>
+                </div>
+                <h2 class="h5 card-title">Entrepreneurship &amp; Business Society</h2>
+                <p class="card-text text-muted small flex-grow-1">
+                  Hosts startup pitch competitions, career fairs, LinkedIn clinics, and corporate leadership speaker series.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-smiu btn-sm mt-3 w-100 join-society-btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#joinSocietyModal"
+                  data-society="Entrepreneurship & Business Society"
+                >
+                  <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Join Society
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Join Society Bootstrap Modal -->
+  <div class="modal fade" id="joinSocietyModal" tabindex="-1" aria-labelledby="joinSocietyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h2 class="modal-title h5 fw-bold" id="joinSocietyModalLabel">
+            <i class="bi bi-people-fill text-danger me-2" aria-hidden="true"></i>Join a Student Society
+          </h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="societyModalFeedback" aria-live="polite"></div>
+          <form id="joinSocietyForm" novalidate>
+            <div class="mb-3">
+              <label for="societyStudentName" class="form-label fw-semibold">Student Name <span class="text-danger">*</span></label>
+              <input type="text" id="societyStudentName" class="form-control" placeholder="Enter your full name" required>
+              <div class="invalid-feedback">Please enter your full name (at least 3 characters).</div>
+            </div>
+            <div class="mb-3">
+              <label for="societyStudentEmail" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+              <input type="email" id="societyStudentEmail" class="form-control" placeholder="student@smiu-portal.example.edu.pk" required>
+              <div class="invalid-feedback">Please provide a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="societyStudentRoll" class="form-label fw-semibold">Roll Number <span class="text-danger">*</span></label>
+              <input type="text" id="societyStudentRoll" class="form-control" placeholder="e.g., BSE-23F-018" required>
+              <div class="invalid-feedback">Please provide your university roll number.</div>
+            </div>
+            <div class="mb-3">
+              <label for="societySelect" class="form-label fw-semibold">Selected Society <span class="text-danger">*</span></label>
+              <select id="societySelect" class="form-select" required>
+                <option value="">Choose a society...</option>
+                <option value="SMIU Computing & Tech Society">SMIU Computing &amp; Tech Society</option>
+                <option value="Literary & Debating Society">Literary &amp; Debating Society</option>
+                <option value="Cultural & Performing Arts Society">Cultural &amp; Performing Arts Society</option>
+                <option value="SMIU Sports & Athletics Club">SMIU Sports &amp; Athletics Club</option>
+                <option value="Robotics & Innovation Guild">Robotics &amp; Innovation Guild</option>
+                <option value="Photography & Media Club">Photography &amp; Media Club</option>
+                <option value="Community Service & Welfare Society">Community Service &amp; Welfare Society</option>
+                <option value="Entrepreneurship & Business Society">Entrepreneurship &amp; Business Society</option>
+              </select>
+              <div class="invalid-feedback">Please select a society to join.</div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-smiu">Submit Membership Application</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consistent Footer -->
+  <footer class="smiu-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="d-flex align-items-center gap-2">
+            <i class="bi bi-calendar2-event-fill text-warning" aria-hidden="true"></i>
+            SMIU Events Portal
+          </h5>
+          <p class="small">
+            Managed in collaboration with the SMIU Student Affairs Office to connect students with university events, societies, and campus leadership opportunities.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="event-details.html">Event Details</a></li>
+            <li><a href="societies.html">Societies</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6>Student Portal</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="register.html">Event Registration</a></li>
+            <li><a href="contact.html">Contact Office</a></li>
+            <li><a href="contact.html#meet-the-team">Meet the Team</a></li>
+            <li><a href="events.html#schedule-table">Event Schedule</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6>Student Affairs Office (Sample Info)</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><i class="bi bi-geo-alt-fill text-warning me-2" aria-hidden="true"></i>Main Campus, Aiwan-e-Tijarat Road, Karachi</li>
+            <li><i class="bi bi-envelope-fill text-warning me-2" aria-hidden="true"></i>student.affairs@smiu-portal.example.edu.pk</li>
+            <li><i class="bi bi-telephone-fill text-warning me-2" aria-hidden="true"></i>+92 21 9921-7500 (Ext. 114)</li>
+            <li><i class="bi bi-clock-fill text-warning me-2" aria-hidden="true"></i>Mon - Fri: 09:00 AM - 04:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; <span data-current-year>2026</span> SMIU Events Portal — Student Affairs Office. All rights reserved.</span>
+        <span>Built with HTML5, CSS3, Bootstrap 5.3.3 &amp; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
